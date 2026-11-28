@@ -1,8 +1,8 @@
-# claude-skills
+<p align="center"><img src=".github/readme/banner.png" alt="claude-skills: the right model, the right skills and the right helper for each job, for fewer tokens" width="100%"></p>
 
 A Claude Code plugin (`zach-kit`) that makes Claude pick the right model, the right skills and the right helper for each job, so you get the same or better work for fewer tokens.
 
-**At a glance:** 10 skills, 4 helper agents locked to a model, 2 hooks, one install command.
+<p align="center"><img src=".github/readme/figures.svg" alt="10 skills, 4 model-locked helper agents, 2 hooks" width="760"></p>
 
 ## Why this exists
 
@@ -24,6 +24,21 @@ You ask Claude Code: *"Add a CSV download button to the reports page and write t
 Haiku costs $1 per million input tokens and Opus costs $4 (prices checked against Anthropic's docs in October 2026), so the search step runs at a quarter of the input price while the parts that need judgment stay on Opus.
 
 **Quick install (Claude Code):** `claude plugin marketplace add ZbienVC/claude-skills`, then `claude plugin install zach-kit@zbien-skills`. Full options are in "Install everything once" below.
+
+## How it works
+
+```mermaid
+flowchart LR
+  ask["You ask for<br/>something big"] --> hook["Hook spots<br/>a big task"]
+  hook --> skills["Skill router loads<br/>the right skills"]
+  skills --> models["Model router<br/>splits the work"]
+  models --> helpers["Helpers on Haiku,<br/>Sonnet and Opus"]
+  helpers --> log["Canopy logs<br/>which skills ran"]
+```
+
+## Built with
+
+<img src=".github/readme/stack.svg" alt="Built with Claude Code, Markdown, Node.js, Python, Playwright and three.js" width="620">
 
 ## What's inside
 
