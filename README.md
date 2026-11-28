@@ -1,6 +1,44 @@
-# claude-skills
+<p align="center"><img src=".github/readme/banner.png" alt="claude-skills: the right model, the right skills and the right helper for each job, for fewer tokens" width="100%"></p>
 
-Zach's own Claude skills and a Claude Code agent pack. The goal of everything here: get the same or better results while spending fewer tokens.
+A Claude Code plugin (`zach-kit`) that makes Claude pick the right model, the right skills and the right helper for each job, so you get the same or better work for fewer tokens.
+
+<p align="center"><img src=".github/readme/figures.svg" alt="10 skills, 4 model-locked helper agents, 2 hooks" width="760"></p>
+
+## Why this exists
+
+Claude works best when it uses the right tool for each step, but by default every step runs on the same big model and Claude only reaches for a skill if you remember to name it. That wastes tokens (the chunks of text Claude reads and writes, which is what usage is billed by) and leaves good skills sitting unused.
+
+This repo is the fix, built up from daily use. A model router sends clear, checkable work down to cheaper models and keeps judgment calls on the strongest one. A skill router loads the right skills on big tasks without being asked. Hooks (small scripts Claude Code runs on its own at set moments) nudge Claude on big tasks and log which skills actually get used, so the weak ones can be cut.
+
+### Example: one request, three models
+
+You ask Claude Code: *"Add a CSV download button to the reports page and write tests for it."* With `zach-kit` installed, the big-task hook reminds Claude to load the skill router, and the model router splits the job:
+
+| Piece | Who does it | Why |
+|---|---|---|
+| Plan the change | Main chat on Opus | Planning and judgment stay on the strongest model |
+| Find every file that builds the reports page | `zach-kit:Explore` on Haiku | A plain search: clear, and easy to check |
+| Build the button and tests from the plan | `zach-kit:builder` on Sonnet, high effort | Clear plan, and the tests prove it works |
+| Fresh-eyes check before shipping | `zach-kit:reviewer` on Opus | The final review is never sent to a cheaper model |
+
+Haiku costs $1 per million input tokens and Opus costs $4 (prices checked against Anthropic's docs in October 2026), so the search step runs at a quarter of the input price while the parts that need judgment stay on Opus.
+
+**Quick install (Claude Code):** `claude plugin marketplace add ZbienVC/claude-skills`, then `claude plugin install zach-kit@zbien-skills`. Full options are in "Install everything once" below.
+
+## How it works
+
+```mermaid
+flowchart LR
+  ask["You ask for<br/>something big"] --> hook["Hook spots<br/>a big task"]
+  hook --> skills["Skill router loads<br/>the right skills"]
+  skills --> models["Model router<br/>splits the work"]
+  models --> helpers["Helpers on Haiku,<br/>Sonnet and Opus"]
+  helpers --> log["Canopy logs<br/>which skills ran"]
+```
+
+## Built with
+
+<img src=".github/readme/stack.svg" alt="Built with Claude Code, Markdown, Node.js, Python, Playwright and three.js" width="620">
 
 ## What's inside
 
@@ -73,3 +111,7 @@ Two pieces make Claude Code pick the right skills on big tasks without being ask
 - Check each skill's name and description with Canopy (`canopy_score`) until it grades strong before saving.
 
 Model prices and settings in these files were checked against Anthropic's docs in October 2026. Re-check them when a new model ships.
+
+---
+
+Built by Zach Bienstock · [zachbienstock.com](https://zachbienstock.com)
