@@ -2,6 +2,13 @@
 
 A running list of what changed in this repo and when. Newest entries go at the top.
 
+## 2026-12-09
+- Sharpen: added a Hard floor (`references/floor.md`), 14 pass or fail checks every screen meets before Zach sees it (readable contrast, one main action, no walls of text, ban list and more). Never asked about.
+- Sharpen: added a Style menu (`references/style-menu.md`) that maps 8 of his everyday words ("premium", "clean", "unique") to 4 directions each, picked fresh for each project.
+- Sharpen: options now show as small live previews labeled with their real names. "You decide" picks add a "next time, say X" line, and the brief gains "Say this next time" and "Hard floor" lines.
+- Sharpen: added a shared card deck format (`references/deck.md`) used by both Sharpen previews and the Swatch learning page, and a Named styles section in the library (10 styles).
+- skill-router: anything Zach will look at also gets the Hard floor check.
+
 ## 2026-11-04
 - Added the awwwards skill (`.claude/skills/awwwards/`), copied unchanged from Julio Barbosa's juliobsz/skills at commit add880b (MIT license kept in the folder). Builds award-level showcase sites: three concepts, one build, real-browser screenshots and a fresh critic each pass until every category scores 8 or more. Overlaps with Atelier on websites, so Atelier stays the default design skill.
 

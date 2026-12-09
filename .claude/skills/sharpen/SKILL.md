@@ -1,11 +1,15 @@
 ---
 name: sharpen
-description: Turns Zach's vague words into exact terms he picks from, then hands Claude a precise brief. Use when a request for a look, motion, screen, 3D scene or system structure leans on feel words or placeholders ("make it pop", "a swirl thing", "kind of dramatic", "clean and modern", "something like that"), and when Zach says "/sharpen", "sharpen this", "what's the word for" or "I can't describe it". Also runs a guided skill workbench on "sharpen my skill" or "work on my skills". Do not use for requests that are already specific, bug fixes or quick questions, or for tightening prose (use no-ai-slop).
+description: Turns Zach's vague words into exact terms he picks from, then hands Claude a precise brief. Use when a request for a look, motion, screen, 3D scene or system structure leans on feel words or placeholders ("make it pop", "a swirl thing", "kind of dramatic", "clean and modern", "something like that"), and when Zach says "/sharpen", "sharpen this", "what's the word for" or "I can't describe it". Also checks every screen against his Hard floor and picks looks from his Style menu, and runs a guided skill workbench on "sharpen my skill" or "work on my skills". Do not use for requests that are already specific, bug fixes or quick questions, or for tightening prose (use no-ai-slop).
 ---
 
 # Sharpen
 
-Zach knows what he wants when he sees it, but often not the word for it. Sharpen finds the blurry parts of a request, shows him a few exact options for each, lets him pick, and turns his picks into a brief that any skill or Claude Code can build from. He should never have to learn the vocabulary first. He learns it by picking.
+Zach knows what he wants when he sees it, but often not the word for it. Sharpen finds the blurry parts of a request, shows him a few exact options for each, lets him pick, and turns his picks into a brief that any skill or Claude Code can build from. He should never have to learn the vocabulary first. He learns it by picking, and by seeing each option live with its real name.
+
+Two companion files raise the floor on everything he builds:
+- **Hard floor** (`references/floor.md`): pass or fail checks every screen meets before he sees it. Never asked about.
+- **Style menu** (`references/style-menu.md`): what his everyday words ("premium", "clean", "unique") can mean, picked fresh for each project.
 
 Two modes:
 - **Sharpen a request** (most of the time). Steps below.
@@ -21,7 +25,7 @@ Step in when the request is about how something looks, moves, is laid out, behav
 Stay out when:
 - The request is already specific, or the project's house rules or glossary already settle the phrase (see "Use what is already decided").
 - It is a quick question, a bug fix, or plain writing.
-- Zach says "just build it" or "you decide". Then make the picks yourself, mark each one "Claude's pick" in the brief, and keep going.
+- Zach says "just build it" or "you decide". Then make the picks yourself, mark each one "Claude's pick" in the brief, and keep going. For each pick add one line he can learn from: `premium here = smoked glass + grain. Next time say "smoked glass".`
 
 Never sharpen more than 4 phrases in one pass. Pick the 4 that would change the result the most. Leave the rest to the creative freedom dial.
 
@@ -29,6 +33,7 @@ Never sharpen more than 4 phrases in one pass. Pick the 4 that would change the 
 
 ## Use what is already decided
 Before asking anything, look for decisions Zach already made, in this order:
+0. **The Hard floor and Style menu.** For any screen he will look at, meet every check in `references/floor.md` without asking. When a phrase is one of his everyday words, take its directions from `references/style-menu.md` instead of the library at large.
 1. **The project's house rules.** A `SHARPEN.md` file at the root of the project repo. Format: `references/house-rules.md`.
 2. **His glossary.** `sharpen/glossary.md` in the ZbienVC/atelier repo, plus the Glossary section of the project's `SHARPEN.md`. Format: `references/glossary.md`.
 3. **His taste notes.** Call `canopy_taste` (action get) when the Canopy connector is there. Never offer anything on the never list. Lean toward his loves.
@@ -51,9 +56,16 @@ For each phrase, give **3 regular options plus 1 wildcard**, taken from `referen
 - **The wildcard** comes from outside his usual world: film, physics, nature, print, game design, architecture, music, and the like. Label it "You may not know this one: <field>". The wildcard may come from his taste "avoid" list once in a while, so his taste keeps growing. Never from the never list.
 - **Each option** shows: a plain name (2 to 4 words), the exact term in `code` style, and one short line on how it feels. Add "Breaks a house rule" when it clashes with `SHARPEN.md`.
 
+### Show, don't describe
+When the phrase is about how something looks, moves or is laid out, show every option as a tiny live preview, side by side, each labeled with its plain name and exact term. He picks what he sees, which is faster than reading and teaches him the word at the same time.
+- Take each preview from the shared deck (`references/deck.md`) when the term is there, so the same term always looks the same.
+- When a term has no preview yet, draw one (tiny, under 40 lines, no outside files), use it, and add it to the deck as a new card.
+- Draw previews with the inline visual tool in chat, or as a small page in Claude Code. With no way to draw, fall back to the list below.
+- Keep the whole set to one screen. No preview loops longer than 2 seconds.
+
 How to show them:
 - **Multiple-choice tool available** (AskUserQuestion in Claude Code, or an option-card tool in chat): one question per phrase, all phrases in one round (up to 4). Put the closest option first. The tool adds "Other" by itself.
-- **Inline visual tool available, and a phrase is about motion or look:** you may also draw one small looping sample per option, so he can see the difference. Keep samples tiny and side by side.
+- **Previews:** see "Show, don't describe" above. Put the question tool (or the numbered list) right under the previews.
 - **Neither:** a short numbered list per phrase (1a, 1b, 1c, 1d) and ask him to reply like "1b 2d 3a".
 
 Under the options, in one line, offer the ways out: "None of these, show 4 more" and "You decide". Add "Sketch it" only when the tldraw connector is there.
@@ -86,6 +98,8 @@ Show the brief before any building starts, and wait for his "go" (or edits). Use
 **Exceptions:** <any "just this once" picks, or "none".>
 **Creative freedom:** Exactly this | Clean it up | Run with it   (default: Clean it up)
 **New words for your glossary:** <terms he picked today>
+**Say this next time:** <for each phrase, the exact words that would have skipped the question, for example "smoked glass panel" instead of "make it premium">
+**Hard floor:** met | Not met: <check number and why, only when one cannot pass>
 **Go deeper?** <the one pick worth tuning, and what its variants would be, in one line>
 **Not checked:** <only sources that exist but could not be reached, for example "your glossary (Atelier repo not open here)". Leave this line out when nothing was missed. A project with no SHARPEN.md yet is not "not checked"; say "No house rules yet" instead.>
 ```
@@ -100,11 +114,12 @@ When he approves, hand the brief to the skill doing the work (Atelier for visual
 ## Step 6: Save what was learned
 - **Claude Code with the project repo open:** add new picks to the Glossary section of the project's `SHARPEN.md`. If the file does not exist, create it with only the Glossary section and say so in one line. Never write house rules into it without his yes. If the ZbienVC/atelier repo is also open, add them to `sharpen/glossary.md` there too. Add any new house rule only after he says yes.
 - **claude.ai with no repo:** keep the "New words for your glossary" line in the brief. They get copied into the repo the next time Sharpen runs in Claude Code on that project.
+- **Deck:** every pick adds a point to that term's card in the deck (`references/deck.md`). A term he picked 3 times, or got right in 3 drills, is marked "known" in his glossary, and Sharpen stops explaining it.
 - **Recipes:** if he says "save this as a recipe" or loves a combination, add it to the Recipes section of `SHARPEN.md` with a short name he picks (offer 3 names).
 
 ## Receipt
 End the reply where the brief was approved with one line:
-`Skills used: Sharpen (<n> phrases sharpened, <n> went deeper, <n> new glossary words)`
+`Skills used: Sharpen (<n> phrases sharpened, <n> went deeper, <n> new glossary words, floor met or <n> checks not met)`
 If the Canopy connector is there, also call `canopy_log_use` with skill "sharpen", what it did, and whether it changed the result.
 
 ## Writing rules

@@ -18,7 +18,7 @@ Zach has hundreds of skills plus connectors and repos. He does not want to remem
 
 ## Zach's house picks (his standing rules, always on)
 - Feel words or a vague ask ("make it pop"): `sharpen` first.
-- Anything he will look at: `design-taste` before and after, `atelier` to build it.
+- Anything he will look at: `design-taste` before and after, `atelier` to build it, and the Hard floor in `sharpen/references/floor.md` checked before he sees it.
 - A new idea bigger than an afternoon: Crucible reality check, then `grill-me`, before any building.
 - Any big proposal: a case against from a reviewer that did not write it, one real alternative, and 3 expert questions.
 - A job that matches a recipe in `references/recipes.md` (ship a feature, start a product idea, fix a live app): follow the recipe.

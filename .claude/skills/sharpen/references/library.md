@@ -161,6 +161,22 @@ Fine-tune: gap between items (20ms to 120ms, default 50ms), distance moved (0 to
 
 For full art styles (shaders, ASCII, pixel art, generative patterns), open Specimen Atlas.
 
+## Named styles
+Whole looks with famous names. Zach wants to learn these by name. Each also exists as a card in the learning deck.
+
+| Plain name | Exact term | Feel | Rules attached |
+|---|---|---|---|
+| Frosted glass | `glassmorphism` | Light, layered | See Surface and depth |
+| Swiss poster | `Swiss style (International Typographic Style)` | Ordered, confident | Strict grid, big sans serif type, lots of alignment, little decoration |
+| Magazine spread | `editorial layout` | Refined, story-led | Big serif headlines, columns, generous pull quotes; still one job per screen |
+| Raw and loud | `brutalism` | Honest, bold, rough | Keep contrast and the 3 second test; easy to make unreadable |
+| Friendly raw | `neo-brutalism` | Playful, punchy | Thick outlines and hard offset shadows; never pills |
+| Soft clay | `claymorphism` | Toy-like, cozy | Puffy inner and outer shadows; avoid soft-plastic look on data |
+| Looks like the real thing | `skeuomorphism` | Tactile, familiar | Real materials with purpose; keep it crisp |
+| Northern lights | `aurora gradient` | Dreamy, modern | Slow drift; never purple to blue default |
+| Structure from the product | `metaphor-driven layout` | Unique, meaningful | The layout copies something from the product's world (a ledger, a map, a workbench) |
+| Living background | `generative background` | Alive, one of a kind | Pick from Specimen Atlas; low motion behind text; calm mode stills it |
+
 ## Interaction
 
 | Plain name | Exact term | Feel | Rules attached |
