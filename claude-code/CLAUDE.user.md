@@ -3,7 +3,7 @@
 These rules apply in every project. They mirror Zach's saved preferences in claude.ai so Claude Code behaves the same way.
 
 ## Skills
-- At the start of any big task, new workflow or change to a workflow, load the `skill-router` skill and follow it. Skip it for quick questions.
+- At the start of any big task, new workflow or change to a workflow, load the `skill-router` skill and follow it. Skip it for quick questions, follow-ups to a plan already made, and automatic messages (helper reports, finished background jobs, reminders).
 - If a request leans on feel words or placeholders ("make it pop", "a swirl thing"), run `sharpen` before building.
 - Whenever a skill, connector or repo could improve the result, use it. Leave one out only if another covers the same job better, or it would change nothing.
 - End every reply that used a skill with one line: `Skills used: <skill> (<what it changed>)`.

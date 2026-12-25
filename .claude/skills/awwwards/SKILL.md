@@ -1,6 +1,6 @@
 ---
 name: awwwards
-description: Build award-caliber websites from a one-line prompt such as "make me a portfolio, my name is Ana". Uses the bar of sites that win Awwwards Site of the Day as a quality standard. Covers concept, art direction, typography, motion choreography, WebGL, page transitions, real content, SEO, accessibility and performance, then visual QA in a browser. Next.js by default, Astro for animation-heavy static showcases, or the stack the project already uses. Use for portfolios, studio or agency sites, personal sites, product or brand launches, landing pages that must impress, and any request for an award-winning, premium, immersive, creative or "insane" website. To only score or review a site without changing it, use /jury.
+description: "Builds award-level showcase websites from one line, with a strong concept, bold type, planned motion, page transitions and real content, then checks them in a browser. Use when Zach wants a new portfolio, studio, personal or launch site that must impress, for example \"make me a portfolio\", \"build an insane landing page\" or \"make it award-winning\". Do not use for work tools or dashboards (use command-center-screens), or for restyling an ordinary page (use atelier)."
 ---
 
 # /awwwards

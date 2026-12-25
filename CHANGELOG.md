@@ -2,6 +2,14 @@
 
 A running list of what changed in this repo and when. Newest entries go at the top.
 
+## 2026-12-25
+- sharpen: starts with one sentence that describes the whole finished screen, offers options as full scenes, blends the picks into one picture, and ends the brief with The picture, Build and Leave out.
+- command-center-screens: no fixed look any more. Reads his taste first, one picture that carries real numbers, each problem explained once, both answers on every decision. New description.
+- no-ai-slop: rewritten from about 2,300 words to 500. Finished text first, five lines of notes at most. Now also covers "humanize this". New description.
+- skill-router: rewritten to half the length. Names only skills that make a visible difference, and does not run on automatic messages. New description.
+- awwwards: new description only. The skill itself is unchanged.
+- `hooks/route-big-tasks.mjs`: no reminder on automatic messages (helper reports, finished background jobs, system reminders, chat recaps).
+
 ## 2026-12-09
 - Sharpen: added a Hard floor (`references/floor.md`), 14 pass or fail checks every screen meets before Zach sees it (readable contrast, one main action, no walls of text, ban list and more). Never asked about.
 - Sharpen: added a Style menu (`references/style-menu.md`) that maps 8 of his everyday words ("premium", "clean", "unique") to 4 directions each, picked fresh for each project.
