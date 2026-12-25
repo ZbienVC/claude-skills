@@ -7,7 +7,7 @@
 
 ## What was copied
 The whole `awwwards/` folder: `SKILL.md`, 15 files in `references/` and 7 scripts in `scripts/`.
-Nothing was changed. The author's companion skill `jury` (scores a site without changing it),
+Nothing was changed at the time. On 2026-12-25 the description line in `SKILL.md` was rewritten; the rest is still as copied. The author's companion skill `jury` (scores a site without changing it),
 the tests and the plugin files were left out.
 
 ## Safety check done before copying (2026-11-04)

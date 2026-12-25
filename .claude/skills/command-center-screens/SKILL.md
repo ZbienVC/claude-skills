@@ -1,6 +1,6 @@
 ---
 name: command-center-screens
-description: Builds ops and command-center screens that answer first and act fast: a status page with one sentence, three numbers, a ranked needs-attention list with one button per row and a spend pace chart with a forecast; a flick-card decision desk with spring physics and undo; one instrument strip instead of many stat cards; and an agent constellation. Use when building or cleaning up a dashboard, inbox, status or crew page, for example "this page has too many cards", "make the inbox nicer to clear", "the uptime section is useless" or "make the status page more useful". Not for marketing pages, flat charts alone, or 3D camera code (use steerable-3d-scene).
+description: "Builds status pages, dashboards and inboxes that show the answer first: one sentence on how things stand, a ranked list of what needs you with one button per row, and a decision desk with both answers and undo. The look is new for every project. Use when building or cleaning up a dashboard, inbox, status or crew page, for example \"this page has too many cards\", \"make the inbox nicer to clear\" or \"make the status page more useful\". Not for marketing pages, flat charts alone, or 3D camera code (use steerable-3d-scene)."
 ---
 
 # Command-center screens
@@ -11,12 +11,21 @@ These patterns come from Zach's Nightshift and Switchyard redesign (October 2026
 
 Within five seconds, a person can answer three questions: **Is anything wrong? What should I do first? Where do I click?** If a section answers none of these, cut it or move it into the side panel.
 
-## Look (Signal box, daylight)
+## Look: new for every project
 
-- Light pewter and paper surfaces, white cards with soft shadows.
-- One ember accent (#F0642A), spent only on what needs the person. Dark mode is neutral graphite, never navy.
-- Archivo for titles in sentence case, Figtree for reading, mono only for small numbers.
-- Plain words at a ninth grade level, no em dashes.
+The patterns below say what goes where. They never say what it looks like. Read his taste first (`canopy_taste`, or `design-taste`), skip everything on the never list, and take the look from this tool's own subject.
+
+- **One picture that carries the data.** Find the one image from this job that shows the answer at a glance, and pick a new one each time. Size, count and state in it must be the real numbers, with names on every part. If it does not carry data, leave it out. A plain status ball is decoration.
+- **Signal without red text.** Show trouble with position, shape, weight, a filled icon and one accent color. No red words, no dashed lines, no colored card edges, no dark teal page.
+- **Shades that differ in meaning differ in look.** Broken, slow and waiting must not share one color.
+
+## One screen, said once
+
+- Every item is explained in one place. The headline may name a problem; after that it gets one row, not a row, a card and a chart.
+- It fits one laptop screen when there are fewer than about 15 items. No empty tray or half-filled panel to balance a layout.
+- Every decision shows both answers (yes and no, ship and send back), as real words on real buttons. Keys match the words.
+- Healthy things keep their names and take one quiet line each.
+- On a phone, the thing that needs him comes first, before any picture.
 
 ## Pattern 1: an answer-first status page (Pulse)
 
@@ -24,21 +33,19 @@ Top to bottom:
 
 1. **Hero band.**
    - One plain sentence ("All 6 sites are up. 2 projects are broken."), plus a reason line that names the cause and the fix.
-   - A breathing status orb (a sphere-shaded circle, green, amber or red) on the left.
    - Three numbers on the right: sites up, broken projects, month forecast.
-   - A faint gradient of the status color across the band.
 2. **Needs attention.** A numbered, ranked list that mixes every kind of problem: broken deploys, failing checks, spend running hot, outages, slow pages, renewals, tests that never run.
    - Each row: rank, lamp, a bold title, one plain reason, and **one** button ("Decide in Inbox" or "Open project").
-   - The top two are primary buttons, and broken rows get a faint red wash.
+   - Only the top one is the strong button.
 3. **Spend pace** (next to it):
-   - The chart shows the running total by day: this month solid, a dashed forecast (today's total plus remaining days at last month's daily rate), last month in gray, and a dashed budget line with the area above it shaded faintly red.
+   - The chart shows the running total by day: this month solid, a lighter solid forecast (today's total plus remaining days at last month's daily rate), last month in gray, and a solid thin budget line with its name on it.
    - Label the end values ("$73?", "Sep $68"), today's dot ("$41 today") and the budget on the left so the labels never collide.
    - Under it, one bar per provider: this month over last month.
 4. **Sites:** a grid of tiles. Each has a lamp, name, host, speed in ms (big), a 24-hour speed line with outages shaded red, uptime, visits with a colored change, and a padlock warning under 14 days.
 5. **Deploys this week:** 7 day columns, one rounded square per deploy, red with a halo when it failed. Each square opens its project.
 6. **Most problems in code:** the top 6 projects as segmented bars (serious, medium, low). Counts only; details stay behind sign-in.
 
-Drop: big uptime tables, stacked monthly bars with no forecast, and bars grouped by zone that nobody acts on.
+Use only the sections this tool has data for. Drop: big uptime tables, stacked monthly bars with no forecast, and bars grouped by zone that nobody acts on.
 
 ## Pattern 2: the decision desk (Inbox)
 
@@ -48,7 +55,7 @@ Drop: big uptime tables, stacked monthly bars with no forecast, and bars grouped
   - Throw right to accept and left to decline: the throw counts past 100 px or a speed of 0.8 px per ms.
   - Accept and Decline stamps fade in as the card leans.
 - **The top card is alive.** It tilts toward the pointer (rotateX and rotateY up to about 7 and 9 degrees, inside a `perspective(1000px)` tray) and catches a soft white sheen at the pointer (a radial gradient blended with soft-light). While dragging it leans into the throw.
-- **Each kind has a color** on a 5 px top edge and an icon tile: fix red (wrench), merge green (merge), idea purple (bulb), approval ember (check), question amber (question mark).
+- **Each kind has a color** on its icon tile: fix red (wrench), merge green (merge), idea purple (bulb), approval ember (check), question amber (question mark).
 - **Big round buttons** under the stack: Decline (an X in a red outline), Later (a smaller clock), Accept (a filled green gradient check). Keys D, L and A; J and K move through the list.
 - **Undo on every decision** from the toast. Piles count accepted, declined and later.
 - **A "While you were away" band** with a soft gradient from ember to blue. It shows a progress ring that fills as today's cards get decided, a one-line overnight summary, and a midnight-to-7 AM timeline of runs as colored dots with tooltips.

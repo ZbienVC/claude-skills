@@ -46,18 +46,18 @@ flowchart LR
 |---|---|
 | `.claude/skills/model-router/` | Picks the cheapest model and effort level that still gets top quality, and sends side work to the right helper. |
 | `.claude/skills/handoff/` | Tells you when to stay, compact, start a fresh chat, or move to Claude Code, and writes the handoff for you. |
-| `.claude/skills/no-ai-slop/` | Edits a draft so it sounds like a person wrote it, or flags the AI-slop lines without rewriting. Adapted from Peter Yang's no-ai-slop (MIT). |
+| `.claude/skills/no-ai-slop/` | Edits a draft so it sounds like the person who wrote it and hands back only the finished text, or flags the AI-slop lines without rewriting. Adapted from Peter Yang's no-ai-slop (MIT). |
 | `.claude/skills/steerable-3d-scene/` | Builds a 3D view you can steer with a mouse, a trackpad or two thumbs (spin, tilt, pinch, twist, a button pad), with readable name tags. Includes the engine from the Switchyard redesign. |
 | `.claude/skills/data-city-map/` | Decides what a 3D map means: shape = kind, size = amount of code, color = group, color strength = how recently touched. The Switchyard "city" rules. |
 | `.claude/skills/command-center-screens/` | Layouts for status, inbox and crew pages that answer "what is wrong and what do I do first" fast: ranked lists, flick cards, one gauge strip. |
-| `.claude/skills/skill-router/` | Picks the right skills for a big task from a lookup table, uses every one that adds value, suggests more as the work changes, and ends with a receipt. |
+| `.claude/skills/skill-router/` | Picks the fewest skills that will make a visible difference to a job, prefers his own, and ends with a one-line receipt. |
 | `claude-code/CLAUDE.user.md` | Zach's standing rules for Claude Code (auto-routing, case against, writing rules), to copy into `~/.claude/CLAUDE.md`. |
 | `.claude/skills/awwwards/` | Builds a showcase website from one line: three concepts, one built, then a real-browser check and a fresh critic that scores screenshots against the Awwwards jury rubric, looping until every score is 8 or more. Needs Claude Code (Node, Playwright). Copied unchanged from Julio Barbosa's juliobsz/skills (MIT); see `SOURCE.md` in its folder. |
 | `.claude/skills/arena/` | Makes many copies of Claude (100, or 16 with `--quick`) answer the same task with different strategies, attack each other, and get judged in a bracket until one answer is left. Claude Code only (needs Python and helper agents). Copied unchanged from Jake Schincariol's arena-skill (MIT); see `SOURCE.md` in its folder. |
 | `.claude/skills/sharpen/` | Turns vague words in a request ("a swirl thing", "make it pop") into exact terms you pick from, then writes a precise brief to build from. Also sharpens a skill's own instructions with you. Shows options as small live previews with their real names, checks every screen against a Hard floor of pass or fail checks, and picks looks for everyday words ("premium", "clean") from a Style menu, fresh per project. Comes with a starter library, a per-project house rules file (`SHARPEN.md`), a glossary format and a shared card deck format. |
 | `agents/` | Four Claude Code helpers (subagents), each locked to a model and effort level. |
 | `.claude-plugin/` | Makes this repo a plugin marketplace with one plugin, `zach-kit`. See "Install everything once". |
-| `hooks/route-big-tasks.mjs` | Reminds Claude Code to load the skill router (and Sharpen) when a message looks like a big task. |
+| `hooks/route-big-tasks.mjs` | Reminds Claude Code to load the skill router (and Sharpen) when a message Zach typed looks like a big task. Stays quiet on automatic messages. |
 | `hooks/canopy-skill-use.mjs` | Tells Canopy each time Claude Code loads a skill, so you can see which skills get used. |
 
 ## The agent pack
@@ -103,7 +103,7 @@ Claude chats on claude.ai have no hooks, so there the skill router calls `canopy
 Two pieces make Claude Code pick the right skills on big tasks without being asked, the same way claude.ai does through saved preferences.
 
 1. **Standing rules:** copy the text of `claude-code/CLAUDE.user.md` into `~/.claude/CLAUDE.md` (Windows: `C:\Users\<you>\.claude\CLAUDE.md`). Claude Code reads that file in every project.
-2. **Big-task nudge:** the plugin turns on `hooks/route-big-tasks.mjs` for you. It adds a one-line reminder to load `skill-router` (and `sharpen` when the message uses feel words) only when a message looks like a big task. Quick questions get nothing. It never blocks a message.
+2. **Big-task nudge:** the plugin turns on `hooks/route-big-tasks.mjs` for you. It adds a one-line reminder to load `skill-router` (and `sharpen` when the message uses feel words) only when a message you typed looks like a big task. Quick questions and automatic messages (helper reports, finished background jobs, reminders) get nothing. It never blocks a message.
 
 ## Rules for anything added here
 - Ninth grade reading level. Define technical terms in the same sentence.

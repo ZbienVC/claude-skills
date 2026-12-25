@@ -27,6 +27,8 @@ Stay out when:
 - It is a quick question, a bug fix, or plain writing.
 - Zach says "just build it" or "you decide". Then make the picks yourself, mark each one "Claude's pick" in the brief, and keep going. For each pick add one line he can learn from: `premium here = smoked glass + grain. Next time say "smoked glass".`
 
+**Start from the whole picture.** Before splitting a request into phrases, write one sentence that describes the finished screen or moment as he would see it: what fills the screen, what moves, what stays quiet. Show it as your best guess at the top of round 1 and let him say "yes, that" or fix it. The options below it then tune that picture.
+
 Never sharpen more than 4 phrases in one pass. Pick the 4 that would change the result the most. Leave the rest to the creative freedom dial.
 
 **Keep it to 2 rounds.** Round 1 is the options for every phrase at once. Round 2 is the brief, which also carries the "go deeper" offer and the creative freedom dial. Zach should reach a buildable brief after two replies. Going deeper is the only thing that adds a round, and only when he asks for it.
@@ -54,6 +56,8 @@ Splitting rules:
 For each phrase, give **3 regular options plus 1 wildcard**, taken from `references/library.md`:
 - **Regular options** are the most likely meanings, ordered from closest to Zach's words to most distinct. Make them truly different from each other, not three shades of one idea.
 - **The wildcard** comes from outside his usual world: film, physics, nature, print, game design, architecture, music, and the like. Label it "You may not know this one: <field>". The wildcard may come from his taste "avoid" list once in a while, so his taste keeps growing. Never from the never list.
+- **Options are full scenes, not parts.** Say what he would see on this exact screen with his real content, so two options can be compared in his head. Picks can be mixed: say so.
+- **Before you send,** check the list against the job: is the plain, obvious way to do this job among the options? If not, swap it in.
 - **Each option** shows: a plain name (2 to 4 words), the exact term in `code` style, and one short line on how it feels. Add "Breaks a house rule" when it clashes with `SHARPEN.md`.
 
 ### Show, don't describe
@@ -82,6 +86,8 @@ Never go past level 3.
 Compare every pick with the project's `SHARPEN.md`. If a pick breaks a rule, say which rule in one line and offer two choices: "Keep it, just this once" (logged as an exception) or "Pick again". Never change a house rule without his yes.
 
 ## Step 5: Write the brief
+**Fuse the picks first.** His picks are parts of one picture, never separate pieces placed next to each other. Write the finished screen or moment as one short scene, start to finish. If two picks would show the same thing twice, or pull the eye two ways, merge them into one and say how. For anything that moves, give the order and a total time, short enough that he never waits on it unless he asked for slow. Re-read his exact words, including side remarks, and check the scene honors each one.
+
 Show the brief before any building starts, and wait for his "go" (or edits). Use this shape:
 
 ```
@@ -93,7 +99,9 @@ Show the brief before any building starts, and wait for his "go" (or edits). Use
 | "shoot out" | overshoot easing (back-out) | your pick |
 | "the next section" | pinned section, scroll-scrubbed | house rules |
 
-**Build:** <2 to 4 sentences, written as the instruction Claude Code will follow, using the exact terms.>
+**The picture:** <the fused scene in 3 to 6 plain sentences: what he sees first, what happens, what stays quiet.>
+**Build:** <the exact terms, sizes, order and timing a builder needs. No choice left for the builder to guess.>
+**Leave out:** <what would spoil this picture, from his never list and from this conversation.>
 **Rules attached:** <the guardrails from the library for each pick, plus any house rules that apply.>
 **Exceptions:** <any "just this once" picks, or "none".>
 **Creative freedom:** Exactly this | Clean it up | Run with it   (default: Clean it up)
